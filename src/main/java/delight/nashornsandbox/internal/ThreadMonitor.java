@@ -78,7 +78,7 @@ public class ThreadMonitor {
 			threadBean = ManagementFactory.getThreadMXBean();
 			// ensure the ThreadMXBean is enabled for CPU time measurement
 			threadBean.setThreadCpuTimeEnabled(true);
-		} catch (UnsupportedOperationException ex) {
+		} catch (final UnsupportedOperationException ex) {
 			if (maxCPUTime > 0) {
 				throw new UnsupportedOperationException("JVM does not support thread CPU time measurement");
 			}
@@ -126,10 +126,10 @@ public class ThreadMonitor {
 			while (!stop.get()) {
 				final long runtime = getCPUTime() - startCPUTime;
 
-				long currentMemory = getCurrentMemory();
+				final long currentMemory = getCurrentMemory();
 				final long memory = currentMemory - stageMemory;
 
-				boolean stageExided = isStageMemoryExided(memory);
+				final boolean stageExided = isStageMemoryExided(memory);
 
 				if (stageExided) {
 					// exceeded once , and record it
@@ -249,7 +249,7 @@ public class ThreadMonitor {
 	}
 
 	public void scriptFinished() {
-		scriptFinished.set(false);
+		scriptFinished.set(true);
 	}
 
 	public boolean isCPULimitExceeded() {
